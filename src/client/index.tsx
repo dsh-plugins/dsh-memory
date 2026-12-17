@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
 import type { SlotCore } from '@deepseek-ai/dsh-client-ui-slots'
 import type { SettingsSectionIconOwnerProps } from '@deepseek-ai/dsh-client-ui-settings/client'
+import { DshProvider } from '@dsh-plugin/dsh-ui-components'
 import { memoryCopy } from './copy.js'
 import { MemorySettingsPage } from './memory-settings.js'
 
@@ -15,13 +16,13 @@ interface BrowserContext {
 }
 
 export const name = '@dsh-prism/dsh-memory'
-export const inject = ['slots', 'locale', 'dshLoaderUi']
+export const inject = ['slots', 'locale']
 
 /** 在宿主设置导航注册记忆设置页，并使用宿主当前语言。 */
 export function apply(ctx: BrowserContext) {
   function Settings() {
     const language = useSyncExternalStore(listener => ctx.locale.subscribe(listener), () => ctx.locale.getSnapshot().active)
-    return <MemorySettingsPage language={language} />
+    return <DshProvider><MemorySettingsPage language={language} /></DshProvider>
   }
 
   ctx.slots.inject('settings.section', () => ctx.slots.register({

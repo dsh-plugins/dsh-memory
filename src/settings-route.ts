@@ -1,5 +1,5 @@
 import type { IncomingMessage } from 'node:http'
-import type { WebAPI } from '@dsh-plugin/dsh-loader'
+import type { WebRoute } from '@deepseek-ai/dsh-host-webserver'
 import { BindingRequestError, type MemoryBinding } from './binding.js'
 
 async function readRequest(req: IncomingMessage): Promise<unknown> {
@@ -24,12 +24,17 @@ async function readRequest(req: IncomingMessage): Promise<unknown> {
   }
 }
 
-export function memorySettingsRoute(binding: MemoryBinding): Parameters<WebAPI['registerOwner']>[0] {
-  return { kind: 'exact', path: '/api/prism/memory/settings', async handler(req, res) {
+export function memorySettingsRoute(binding: MemoryBinding): WebRoute {
+  return { kind: 'exact', path: '/api/prism/memory/settings', auth: 'required', async handler(req, res, peer) {
     res.setHeader('Cache-Control', 'private, no-store')
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Referrer-Policy', 'no-referrer')
+    if (!peer || peer.signal.aborted || peer.principal.kind !== 'owner') {
+      res.statusCode = 403
+      res.end(JSON.stringify({ error: '记忆设置仅接受来自 DSH 属主的同源请求' }))
+      return
+    }
     const rawOrigin = req.headers.origin
     const origin = typeof rawOrigin === 'string' ? URL.parse(rawOrigin) : null
     const sameOrigin = origin && ['https:', 'http:'].includes(origin.protocol) && origin.host === req.headers.host

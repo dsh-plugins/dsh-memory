@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { Arco, DshMenu, Icon, Scrollbar } from '@dsh-plugin/dsh-loader/client'
+import { Menu as DshMenu } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Arco, Icon, Scrollbar } from '@dsh-plugin/dsh-ui-components'
 import { memoryCopy } from './copy.js'
 import {
   requestSettings, type BindingRequest, type BindingStatus, type DownloadProgress,
@@ -65,7 +66,7 @@ export function MemorySettingsPage({ language }: { language: string }) {
   const copy = memoryCopy(language)
   const id = useId()
   const page = useRef<HTMLElement>(null)
-  const posting = useRef<AbortController>()
+  const posting = useRef<AbortController | undefined>(undefined)
   const [state, setState] = useState<MemorySettings>()
   const [sourceDraft, setSource] = useState<ModelSource>('local')
   const [localDraft, setLocal] = useState(localModels[0])

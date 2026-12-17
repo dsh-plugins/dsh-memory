@@ -1,6 +1,6 @@
 {
   "name": "@dsh-prism/dsh-memory",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "license": "MIT",
   "description": "Search and write Prism memories across workspaces with SQLite and local or remote embeddings.",
   "type": "module",
@@ -21,32 +21,41 @@
   },
   "files": ["dist", "!dist/*.tsbuildinfo", "cordis.patch.yml", "locale/*.json"],
   "engines": {
-    "node": ">=24.9.0",
-    "dsh": "0.2.3-alpha.2"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.3"
   },
   "scripts": {
     "build": "tsc -b tsconfig.release.json && tsc -p tsconfig.client.json && tsdown --config tsdown.client.config.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
+    "@dsh-plugin/dsh-ui-components": "^0.2.0",
     "@huggingface/tokenizers": "0.2.0"
   },
   "optionalDependencies": {
     "onnxruntime-node": "1.31.1"
   },
   "peerDependencies": {
-    "@dsh-plugin/dsh-loader": "^2.0.0-dev.45752173879"
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-host-webserver": "^0.3.0-rc.3"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-host-webserver": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.1",
-    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.2",
-    "@dsh-plugin/dsh-loader": "2.0.0-dev.45752173879",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-host-webserver": "0.3.0-rc.3",
     "@types/node": "24.10.1",
-    "@types/react": "18.3.31",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsdown": "0.22.14",
     "typescript": "6.0.3"
   },
@@ -54,8 +63,8 @@
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "platform": "web",
-      "inject": ["@dsh-plugin/dsh-loader", "@deepseek-ai/dsh-client-ui-settings", "@deepseek-ai/dsh-client-locale"],
-      "external": ["@dsh-plugin/dsh-loader/client"]
+      "inject": ["@deepseek-ai/dsh-client-ui-settings", "@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-primitives"],
+      "external": ["@deepseek-ai/dsh-client-ui-primitives"]
     }
   },
   "repository": {

@@ -1,6 +1,15 @@
 import { fileURLToPath } from 'node:url'
 import manifest from './package.json' with { type: 'json' }
 
+const CLIENT_EXTERNALS = [
+  'react',
+  'react/jsx-runtime',
+  'react-dom',
+  'react-dom/client',
+  '@deepseek-ai/cordis',
+  '@deepseek-ai/dsh-client-ui-primitives',
+]
+
 export default {
   entry: { client: fileURLToPath(new URL('./src/client/index.tsx', import.meta.url)) },
   outDir: fileURLToPath(new URL('./dist/client', import.meta.url)),
@@ -11,7 +20,18 @@ export default {
   clean: false,
   dts: false,
   deps: {
-    neverBundle: ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@deepseek-ai/cordis', '@dsh-plugin/dsh-loader/client'],
+    neverBundle: [...CLIENT_EXTERNALS],
+    alwaysBundle: specifier => !CLIENT_EXTERNALS.includes(specifier),
+    onlyBundle: false,
+  },
+  inputOptions: {
+    platform: 'browser',
+    resolve: {
+      conditionNames: ['browser', 'import', 'require', 'default'],
+    },
+  },
+  define: {
+    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV ?? 'production'),
   },
   outputOptions: {
     entryFileNames: 'client.js',

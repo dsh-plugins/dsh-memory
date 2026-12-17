@@ -28,7 +28,7 @@ test('activates a verified binding immediately and restores it at startup', asyn
   const server = createServer(async (req, res) => {
     res.setHeader('Connection', 'close')
     if (settingsRoute && req.url === settingsRoute.path) {
-      return settingsRoute.handler(req, res)
+      return settingsRoute.handler(req, res, { principal: { kind: 'owner' }, signal: new AbortController().signal })
     }
     const chunks = []
     for await (const chunk of req) {
@@ -66,7 +66,7 @@ test('activates a verified binding immediately and restores it at startup', asyn
     get: name => name === 'profileContext' ? { dir: path } : undefined,
     provide: (name, value) => provided.set(name, value),
     inject(_dependencies, callback) {
-      callback({ get: () => ({ web: { registerOwner(route) { settingsRoute = route } } }), effect: setup => setup() })
+      callback({ webServer: { register(route) { settingsRoute = route } }, effect: setup => setup() })
     },
     logger: { warn: t.diagnostic.bind(t) },
   }

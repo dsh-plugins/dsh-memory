@@ -1,7 +1,7 @@
 import { isAbsolute } from 'node:path'
 import { realpath } from 'node:fs/promises'
 import type { Context } from '@deepseek-ai/cordis'
-import type { HostAPI } from '@dsh-plugin/dsh-loader'
+import type {} from '@deepseek-ai/dsh-host-webserver'
 import { MemoryBinding } from './binding.js'
 import { Memory, type MemoryOptions } from './memory.js'
 import { memorySettingsRoute } from './settings-route.js'
@@ -39,9 +39,8 @@ export async function apply(ctx: Context, config: MemoryOptions = {}) {
     }
   }, report)
   await binding.restore(config.embedding)
-  ctx.inject(['dshLoader'], scope => {
-    const loader = scope.get('dshLoader', true) as HostAPI
-    scope.effect(() => loader.web.registerOwner(memorySettingsRoute(binding)), '棱镜记忆设置')
+  ctx.inject(['webServer'], scope => {
+    scope.effect(() => scope.webServer.register(memorySettingsRoute(binding)), '棱镜记忆设置')
   })
   return async () => {
     await Promise.all([binding.close(), memory?.close()])
