@@ -11,6 +11,17 @@ const localModels = ['bge-m3', 'bge-large-zh-v1.5', 'bge-large-en-v1.5', 'Qwen3-
 const emptyRemote = { baseUrl: '', modelId: '', apiKey: '' }
 const textStyle = { margin: 0, overflowWrap: 'anywhere' } as const
 const fieldStyle = { display: 'grid', gap: 6, minWidth: 0 }
+const sourceGroupCss = `
+.dsh-memory-source-group .arco-radio-button.arco-radio-disabled {
+  color: var(--dsw-alias-label-secondary, var(--color-text-2));
+  opacity: 0.72;
+}
+.dsh-memory-source-group .arco-radio-button.arco-radio-disabled.arco-radio-checked {
+  background-color: var(--dsw-alias-bg-module-platform, var(--color-fill-3));
+  color: var(--dsw-alias-label-primary, var(--color-text-1));
+  opacity: 0.85;
+}
+`
 type Copy = ReturnType<typeof memoryCopy>
 
 function inProgress(status?: BindingStatus): boolean {
@@ -20,7 +31,8 @@ function inProgress(status?: BindingStatus): boolean {
 function ToggleButtonGroup({ label, name, copy, value, disabled, onChange }: {
   label: string; name: string; copy: Copy; value: ModelSource; disabled: boolean; onChange(value: ModelSource): void
 }) {
-  return <div role="radiogroup" aria-labelledby={label}>
+  return <div role="radiogroup" aria-labelledby={label} className="dsh-memory-source-group">
+    <style>{sourceGroupCss}</style>
     <Arco.Radio.Group type="button" name={name} value={value} disabled={disabled} onChange={onChange}
       options={[{ value: 'local', label: copy.local }, { value: 'remote', label: copy.remote }]} />
   </div>
