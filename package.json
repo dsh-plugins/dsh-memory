@@ -34,7 +34,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@dsh-plugin/dsh-ui-components": "^0.2.0",
+    "@dsh-plugin/dsh-ui-components": "0.2.0-dev.49965390383",
     "@huggingface/tokenizers": "0.2.0"
   },
   "optionalDependencies": {
